@@ -35,7 +35,7 @@ openssl x509 -in /var/snap/microk8s/current/certs/server.crt -text -noout | grep
 microk8s config > ~/kubeconfig-remote
 grep server: ~/kubeconfig-remote
 ```
-Чтобы не мучиться с SSH или иными способами временно превращаем узел с microk8s в веб-сервер:
+Чтобы не мучиться с SSH или иными способами, временно превращаем узел с microk8s в веб-сервер:
 ```
 python3 -m http.server 8000
 ```
@@ -61,13 +61,13 @@ https://dl.k8s.io/release/v1.35.6/bin/windows/amd64/kubectl.exe
 Win+X -> Система -> Дополнительные параметры системы -> Переменные среды.
 ```
 В верхнем подокне (переменные пользователя) находим Path (если её нет, ищем в нижнем списке «Системные переменные»), выделяем её и нажимаем Изменить.</br>
-У меня она есть, поэтому Изменяем её.</br>
+У меня она есть, поэтому нажимаем Изменить её.</br>
 Вводим в самый конец строки следующее:
 ```
 ;D:\kubectl
 ```
 Нажимаем ОК во всех трёх окнах.</br>
-Далее снова возвращаемся в терминал Линукс на узел, где установлен microk8s и там пробрасываем порт и создаём токен:
+Далее снова возвращаемся в терминал Линукс на узел, где установлен microk8s, там пробрасываем порт и создаём токен:
 ```
 microk8s kubectl patch svc kubernetes-dashboard-kong-proxy -n kubernetes-dashboard -p '{"spec": {"type": "NodePort", "ports": [{"name": "kong-proxy-tls", "port": 443, "targetPort": 8443, "nodePort": 30443}]}}'
 microk8s kubectl create token default -n kube-system --duration=8760h
